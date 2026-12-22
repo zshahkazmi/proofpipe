@@ -1,0 +1,24 @@
+[versions]
+# PICO Spatial SDK 6.2.8 is the version referenced by current official docs/samples.
+picoSpatial = "6.2.8"
+# TODO(teammate): align AGP/Kotlin/Compose with the Spatial template versions.
+agp = "8.13.2"
+kotlin = "2.1.20"
+junit = "4.13.2"
+
+[libraries]
+# Artifact coordinates verified against official PICO docs:
+# https://developer.picoxr.com/document/spatial-sdk/project-structure-and-dependency-configuration/
+spatial-core = { group = "com.pico.spatial.core", name = "core", version.ref = "picoSpatial" }
+spatial-ui-platform = { group = "com.pico.spatial.ui", name = "platform", version.ref = "picoSpatial" }
+spatial-ui-foundation = { group = "com.pico.spatial.ui", name = "foundation", version.ref = "picoSpatial" }
+spatial-ui-design = { group = "com.pico.spatial.ui", name = "design", version.ref = "picoSpatial" }
+spatial-foundation = { group = "com.pico.spatial.foundation", name = "foundation", version.ref = "picoSpatial" }
+spatial-sense = { group = "com.pico.spatial.sense", name = "sense", version.ref = "picoSpatial" }
+spatial-tracking = { group = "com.pico.spatial.tracking", name = "tracking", version.ref = "picoSpatial" }
+junit = { group = "junit", name = "junit", version.ref = "junit" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }

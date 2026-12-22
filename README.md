@@ -19,5 +19,17 @@ Built from a real operating truth system (formscout): a form saying "sent" is no
 4. Switch to a healthy business: token flows green end-to-end, receipt **Delivered**.
 5. AI summary panel explains the leak in plain language and the one fix that matters.
 
+
+## Features (implemented in code)
+1. **Enquiry pipeline model** — Form → Submit → Inbox → Reply as ordered stages with forward-only token movement (`Pipeline.kt`).
+2. **Proof-receipt grading** — Delivered / Uncertain / No Reply from raw signals; a "sent" confirmation alone grades Uncertain, never Delivered (`ProofReceipt.kt`).
+3. **Leak detection + severity** — deterministic 0–100 severity with reasons and the one fix that matters (`LeakDetector.kt`).
+4. **Separate counts, always** — delivered/uncertain/no-reply are never merged in summaries (`AuditSummary.kt`).
+5. **Seeded demo audits** — broken-form garage, healthy dental, slow-reply agency (`SampleData.kt`), covered by unit tests (`ProofPipeLogicTest.kt`).
+6. **PICO Spatial SDK integration points** — verified SDK 6.2.8 artifacts (core, ui platform/foundation/design), arc stage layout and token positioning (`platform/SpatialIntegration.kt`); emulator rendering wiring is the teammate step, marked TODO in code.
+
+## Build
+Kotlin + PICO Spatial SDK (Native Spatial SDK track). Gradle skeleton in `settings.gradle.kts`, `app/build.gradle.kts`, `gradle/libs.versions.toml`. First build on the teammate emulator PC: generate the Spatial WindowContainer template with the PICO Spatial Plugin, align plugin/SDK versions marked TODO, then `./gradlew assembleDebug` and install on the PICO emulator.
+
 ## Status
-Scaffold + architecture. Teammate emulator testing required (builder PC GPU below emulator spec). Not yet published.
+Domain logic implemented and unit-tested; Gradle/Manifest skeleton with verified PICO Spatial SDK dependencies. Teammate emulator build/testing required (builder PC GPU below emulator spec).

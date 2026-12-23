@@ -26,10 +26,10 @@ Built from a real operating truth system (formscout): a form saying "sent" is no
 3. **Leak detection + severity** — deterministic 0–100 severity with reasons and the one fix that matters (`LeakDetector.kt`).
 4. **Separate counts, always** — delivered/uncertain/no-reply are never merged in summaries (`AuditSummary.kt`).
 5. **Seeded demo audits** — broken-form garage, healthy dental, slow-reply agency (`SampleData.kt`), covered by unit tests (`ProofPipeLogicTest.kt`).
-6. **PICO Spatial SDK integration points** — verified SDK 6.2.8 artifacts (core, ui platform/foundation/design), arc stage layout and token positioning (`platform/SpatialIntegration.kt`); emulator rendering wiring is the teammate step, marked TODO in code.
+6. **Spatial rendering (PICO Spatial SDK 6.2.8)** — `ProofPipeApplication` registers the app with `launch(::mainApp)`, `MainActivity` extends `SpatialLaunchActivity`, `mainApp` declares the `DefaultWindowContainer`, and `content/PipelineScene.kt` renders the pipeline spatially in a `SpatialView`: one `ModelEntity` box per stage coloured by verdict, pipe segments between stages, and a sphere enquiry token that drops at the leak stage. Manifest declares the default window (id `Main`, 1600x900, `@style/Theme.SpatialApp`).
 
 ## Build
 Kotlin + PICO Spatial SDK (Native Spatial SDK track). Gradle skeleton in `settings.gradle.kts`, `app/build.gradle.kts`, `gradle/libs.versions.toml`. First build on the teammate emulator PC: generate the Spatial WindowContainer template with the PICO Spatial Plugin, align plugin/SDK versions marked TODO, then `./gradlew assembleDebug` and install on the PICO emulator.
 
 ## Status
-Domain logic implemented and unit-tested; Gradle/Manifest skeleton with verified PICO Spatial SDK dependencies. Teammate emulator build/testing required (builder PC GPU below emulator spec).
+Domain logic implemented and unit-tested; spatial launch classes and scene rendering implemented against the official SDK 6.2.8 APIs. Not yet run in the PICO Emulator — teammate emulator build/testing still required (builder PC GPU below emulator spec), so on-device rendering is unverified until that step.
